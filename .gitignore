@@ -27,11 +27,12 @@ processed_data/
 outputs/
 inference_results/
 
-# Images (exclude generated outputs but keep example visualizations)
-!original_data_visualization.png
-!average_power_spectrum.png
-!test_forward_diffusion.png
-!test_real_data_forward_diffusion.png
+# Images (exclude most, but keep plots folder)
+*.png
+*.jpg
+*.jpeg
+!plots/**/*.png
+!plots/**/*.jpg
 
 # Jupyter
 .ipynb_checkpoints/
