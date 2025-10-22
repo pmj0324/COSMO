@@ -68,6 +68,15 @@ python prepare_data.py
   - `params_normalized.npy`
   - `normalization_stats.npy`
 
+**데이터 시각화 (선택사항):**
+```bash
+python visualize_data.py
+```
+
+원본 데이터를 시각화하고 파워스펙트럼을 분석:
+- 개별 샘플 6개 (이미지 + 파워스펙트럼)
+- 평균 파워스펙트럼 (100개 샘플)
+
 ### 5. 디퓨전 테스트 (선택사항)
 
 ```bash
@@ -126,23 +135,34 @@ python inference.py
 
 ```
 cosmo/
-├── README.md                 # 이 파일
-├── requirements.txt          # 의존성
-├── .gitignore               # Git ignore 설정
+├── README.md                             # 이 파일
+├── requirements.txt                      # 의존성
+├── .gitignore                           # Git ignore 설정
 │
-├── prepare_data.py          # 데이터 전처리
-├── dataset.py               # PyTorch Dataset
-├── model_simple.py          # 간단한 UNet 모델
-├── diffusion.py             # DDPM/DDIM 구현
-├── train.py                 # 학습 스크립트
-├── inference.py             # 추론 스크립트
-├── utils.py                 # 유틸리티 함수
+├── prepare_data.py                      # 데이터 전처리
+├── visualize_data.py                    # 데이터 시각화 + 파워스펙트럼
+├── dataset.py                           # PyTorch Dataset
+├── model_simple.py                      # 간단한 UNet 모델
+├── diffusion.py                         # DDPM/DDIM 구현
+├── train.py                             # 학습 스크립트
+├── inference.py                         # 추론 스크립트
+├── utils.py                             # 유틸리티 함수
 │
-├── test_diffusion.py        # 전체 시스템 테스트
-├── test_real_data.py        # 실제 데이터 테스트
-├── read_data.py             # 데이터 읽기 유틸
+├── test_diffusion.py                    # 전체 시스템 테스트
+├── test_real_data.py                    # 실제 데이터 테스트
+├── read_data.py                         # 데이터 읽기 유틸
+├── run_all.sh                           # 전체 파이프라인 실행
 │
-└── run_all.sh               # 전체 파이프라인 실행
+├── processed_data/                      # 전처리된 데이터 (로컬만)
+│   ├── maps_normalized.npy              # (15000, 256, 256)
+│   ├── params_normalized.npy            # (15000, 6)
+│   └── normalization_stats.npy          # 정규화 통계
+│
+└── examples/                            # 예시 시각화 (Git에 포함)
+    ├── original_data_visualization.png
+    ├── average_power_spectrum.png
+    ├── test_forward_diffusion.png
+    └── test_real_data_forward_diffusion.png
 ```
 
 ## 🔧 주요 모듈 설명
@@ -151,6 +171,11 @@ cosmo/
 - 원본 데이터 로드 및 전처리
 - Params 15번 반복
 - 로그 스케일 + 정규화
+
+### 1-1. `visualize_data.py`
+- 원본 데이터 시각화
+- 2D 파워스펙트럼 계산 및 플롯
+- 개별 샘플 및 평균 통계
 
 ### 2. `model_simple.py`
 - 조건부 UNet 구현
