@@ -7,7 +7,7 @@ echo "Conditional Diffusion Model Pipeline"
 echo "=================================="
 
 # 프로젝트 디렉토리로 이동
-cd /Users/pmj0324/Sicence/cosmo/New
+cd /home/work/Cosmology/COSMO
 
 echo ""
 echo "[1/3] 데이터 전처리 중..."

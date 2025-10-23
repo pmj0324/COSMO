@@ -5,8 +5,8 @@ import numpy as np
 import os
 
 # 경로 설정
-DATA_DIR = "/Users/pmj0324/Sicence/cosmo/Data"
-OUTPUT_DIR = "/Users/pmj0324/Sicence/cosmo/New/processed_data"
+DATA_DIR = "/home/work/Cosmology"
+OUTPUT_DIR = "/home/work/Cosmology/COSMO/processed_data"
 
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 

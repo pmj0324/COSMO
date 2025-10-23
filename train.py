@@ -10,6 +10,7 @@ import os
 from tqdm import tqdm
 import matplotlib.pyplot as plt
 from pathlib import Path
+from datetime import datetime
 
 from model_simple import SimpleUNet as UNet
 from diffusion import GaussianDiffusion
@@ -350,14 +351,24 @@ def main():
     device = 'cuda' if torch.cuda.is_available() else 'cpu'
     
     # 경로
-    data_dir = Path("/Users/pmj0324/Sicence/cosmo/New/processed_data")
+    data_dir = Path("/home/work/Cosmology/COSMO/processed_data")
     maps_path = data_dir / "maps_normalized.npy"
     params_path = data_dir / "params_normalized.npy"
-    output_dir = Path("/Users/pmj0324/Sicence/cosmo/New/outputs")
+    
+    # 출력 디렉토리 - 겹치면 자동으로 새 이름 생성
+    base_output_dir = Path("/home/work/Cosmology/COSMO/outputs")
+    if base_output_dir.exists() and any(base_output_dir.iterdir()):
+        # 폴더가 존재하고 비어있지 않으면 timestamp 추가
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        output_dir = Path(f"/home/work/Cosmology/COSMO/outputs_{timestamp}")
+        print(f"\n⚠️  'outputs' 폴더가 이미 존재하고 파일이 있습니다.")
+        print(f"   새 폴더로 저장: outputs_{timestamp}\n")
+    else:
+        output_dir = base_output_dir
     
     # 하이퍼파라미터
     config = {
-        'batch_size': 8,
+        'batch_size': 64,
         'num_epochs': 200,
         'lr': 1e-4,
         'weight_decay': 1e-4,
@@ -378,7 +389,7 @@ def main():
         params_path=str(params_path),
         batch_size=config['batch_size'],
         train_split=config['train_split'],
-        num_workers=4
+        num_workers=25
     )
     
     # 모델 생성
@@ -414,8 +425,8 @@ def main():
     # 학습 시작
     trainer.train(
         num_epochs=config['num_epochs'],
-        sample_every=10,
-        check_gaussian_every=50
+        sample_every=2,
+        check_gaussian_every=10
     )
 
 

@@ -108,11 +108,11 @@ def main():
     device = 'cuda' if torch.cuda.is_available() else 'cpu'
     
     # 경로
-    checkpoint_path = Path("/Users/pmj0324/Sicence/cosmo/New/outputs/checkpoint_best.pt")
-    output_dir = Path("/Users/pmj0324/Sicence/cosmo/New/inference_results")
+    checkpoint_path = Path("/home/work/Cosmology/COSMO/outputs/checkpoint_best.pt")
+    output_dir = Path("/home/work/Cosmology/COSMO/inference_results")
     output_dir.mkdir(exist_ok=True, parents=True)
     
-    data_dir = Path("/Users/pmj0324/Sicence/cosmo/New/processed_data")
+    data_dir = Path("/home/work/Cosmology/COSMO/processed_data")
     stats_path = data_dir / "normalization_stats.npy"
     
     # 모델 로드
