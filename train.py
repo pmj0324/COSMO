@@ -80,13 +80,13 @@ class DiffusionTrainer:
             self.optimizer,
             mode='min',
             factor=0.5,
-            patience=5,
+            patience=3,
             verbose=True,
             min_lr=1e-7
         )
         
         # Early stopping
-        self.early_stopping = EarlyStopping(patience=15, min_delta=1e-4)
+        self.early_stopping = EarlyStopping(patience=10, min_delta=1e-4)
         
         # History
         self.history = {
@@ -350,18 +350,18 @@ def main():
     device = 'cuda' if torch.cuda.is_available() else 'cpu'
     
     # 경로
-    data_dir = Path("/Users/pmj0324/Sicence/cosmo/New/processed_data")
+    data_dir = Path("./processed_data")
     maps_path = data_dir / "maps_normalized.npy"
     params_path = data_dir / "params_normalized.npy"
-    output_dir = Path("/Users/pmj0324/Sicence/cosmo/New/outputs")
+    output_dir = Path("./outputs")
     
     # 하이퍼파라미터
     config = {
-        'batch_size': 8,
+        'batch_size': 4,
         'num_epochs': 200,
         'lr': 1e-4,
         'weight_decay': 1e-4,
-        'model_channels': 128,
+        'model_channels': 64, #skku a100 128
         'timesteps': 1000,
         'cfg_prob': 0.1,  # 10% unconditional training
         'train_split': 0.9,
@@ -414,7 +414,7 @@ def main():
     # 학습 시작
     trainer.train(
         num_epochs=config['num_epochs'],
-        sample_every=10,
+        sample_every=1,
         check_gaussian_every=50
     )
 

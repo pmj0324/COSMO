@@ -93,8 +93,8 @@ def create_dataloaders(maps_path, params_path, batch_size=16, train_split=0.9, n
 
 if __name__ == "__main__":
     # 테스트
-    maps_path = "/Users/pmj0324/Sicence/cosmo/New/processed_data/maps_normalized.npy"
-    params_path = "/Users/pmj0324/Sicence/cosmo/New/processed_data/params_normalized.npy"
+    maps_path = "./processed_data/maps_normalized.npy"
+    params_path = "./processed_data/params_normalized.npy"
     
     train_loader, val_loader = create_dataloaders(
         maps_path, params_path, batch_size=8
