@@ -1,32 +1,38 @@
 """
-DDPM 디퓨전 프로세스 및 DDIM 샘플링
+DDPM diffusion process and DDIM sampling.
 """
 import torch
 import torch.nn.functional as F
 import numpy as np
 from tqdm import tqdm
+from .schedules import LinearSchedule
 
 
 class GaussianDiffusion:
     """
-    DDPM 기반 디퓨전 프로세스
+    DDPM-based diffusion process
     """
     def __init__(
         self,
         timesteps=1000,
         beta_start=1e-4,
         beta_end=0.02,
+        schedule='linear',
         device='cuda'
     ):
         self.timesteps = timesteps
         self.device = device
         
-        # Linear beta schedule
-        self.betas = torch.linspace(beta_start, beta_end, timesteps).to(device)
+        # Choose noise schedule
+        if schedule == 'linear':
+            self.schedule = LinearSchedule(timesteps, beta_start, beta_end, device)
+        else:
+            raise NotImplementedError(f"Schedule {schedule} not implemented")
         
         # Pre-compute useful values
-        self.alphas = 1.0 - self.betas
-        self.alphas_cumprod = torch.cumprod(self.alphas, dim=0)
+        self.betas = self.schedule.get_betas()
+        self.alphas = self.schedule.get_alphas()
+        self.alphas_cumprod = self.schedule.get_alphas_cumprod()
         self.alphas_cumprod_prev = F.pad(self.alphas_cumprod[:-1], (1, 0), value=1.0)
         
         self.sqrt_alphas_cumprod = torch.sqrt(self.alphas_cumprod)
@@ -36,7 +42,7 @@ class GaussianDiffusion:
         self.posterior_variance = (
             self.betas * (1.0 - self.alphas_cumprod_prev) / (1.0 - self.alphas_cumprod)
         )
-        
+    
     def q_sample(self, x_start, t, noise=None):
         """
         Forward diffusion process: x_0 -> x_t
@@ -230,7 +236,7 @@ class GaussianDiffusion:
     
     def check_gaussian_distribution(self, model, x_start, cond, num_steps=10):
         """
-        Forward diffusion이 가우시안으로 수렴하는지 확인
+        Check if forward diffusion converges to Gaussian
         
         Args:
             model: UNet model (not used, for consistency)
@@ -259,29 +265,4 @@ class GaussianDiffusion:
             stats.append((t_val, mean, std))
             
         return stats
-
-
-if __name__ == "__main__":
-    # 테스트
-    device = 'cuda' if torch.cuda.is_available() else 'cpu'
-    diffusion = GaussianDiffusion(timesteps=1000, device=device)
-    
-    # Forward diffusion test
-    x = torch.randn(2, 1, 256, 256).to(device)
-    t = torch.randint(0, 1000, (2,)).to(device)
-    
-    x_noisy = diffusion.q_sample(x, t)
-    print(f"Clean image shape: {x.shape}")
-    print(f"Noisy image shape: {x_noisy.shape}")
-    print(f"✓ Forward diffusion 테스트 통과!")
-    
-    # Check Gaussian convergence
-    stats = diffusion.check_gaussian_distribution(None, x, None, num_steps=10)
-    print("\nForward diffusion statistics:")
-    for t, mean, std in stats:
-        print(f"  t={t:4d}: mean={mean:7.4f}, std={std:7.4f}")
-    
-    final_mean, final_std = stats[-1][1], stats[-1][2]
-    print(f"\n최종 분포: N({final_mean:.4f}, {final_std:.4f})")
-    print(f"표준 가우시안에 수렴: mean≈0, std≈1")
 

@@ -4,41 +4,49 @@ __pycache__/
 *$py.class
 *.so
 .Python
-*.egg-info/
-dist/
 build/
-
-# Virtual Environment
-venv/
-env/
-ENV/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
 
 # PyTorch
-*.pth
 *.pt
+*.pth
 *.ckpt
 
 # Data
+data/
 processed_data/
 *.npy
 *.npz
+*.txt
 
 # Outputs
 outputs/
-inference_results/
-
-# Images (exclude most, but keep plots folder)
+checkpoints/
 *.png
 *.jpg
-*.jpeg
-!plots/**/*.png
-!plots/**/*.jpg
+*.pdf
 
-# Jupyter
-.ipynb_checkpoints/
-*.ipynb
+# Experiments
+tasks/*/checkpoints/
+tasks/*/logs/
+tasks/*/figs/
 
-# IDE
+# Legacy (removed)
+
+# IDEs
 .vscode/
 .idea/
 *.swp
@@ -53,6 +61,12 @@ Thumbs.db
 *.log
 logs/
 
-# Temporary files
-tmp/
-temp/
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Environment
+.env
+venv/
+env/
+.venv

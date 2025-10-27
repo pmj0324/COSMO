@@ -1,29 +1,13 @@
 """
-간단하고 안정적인 조건부 U-Net 모델
+Simple and stable conditional U-Net model.
 """
 import torch
 import torch.nn as nn
-import math
-
-
-class SinusoidalPositionEmbeddings(nn.Module):
-    """Time step embedding"""
-    def __init__(self, dim):
-        super().__init__()
-        self.dim = dim
-
-    def forward(self, time):
-        device = time.device
-        half_dim = self.dim // 2
-        embeddings = math.log(10000) / (half_dim - 1)
-        embeddings = torch.exp(torch.arange(half_dim, device=device) * -embeddings)
-        embeddings = time[:, None] * embeddings[None, :]
-        embeddings = torch.cat((embeddings.sin(), embeddings.cos()), dim=-1)
-        return embeddings
+from .embeddings import SinusoidalPositionEmbeddings
 
 
 class ResidualBlock(nn.Module):
-    """간단한 Residual Block"""
+    """Simple Residual Block"""
     def __init__(self, in_channels, out_channels, time_dim, cond_dim):
         super().__init__()
         
@@ -86,7 +70,7 @@ class UpBlock(nn.Module):
 
 class SimpleUNet(nn.Module):
     """
-    간단하고 안정적인 조건부 U-Net
+    Simple and stable conditional U-Net
     """
     def __init__(
         self,
@@ -180,28 +164,4 @@ class SimpleUNet(nn.Module):
         
         # Final
         return self.final_conv(x)
-
-
-if __name__ == "__main__":
-    # 테스트
-    model = SimpleUNet(
-        in_channels=1,
-        out_channels=1,
-        cond_dim=6,
-        base_channels=32,
-    )
-    
-    total_params = sum(p.numel() for p in model.parameters())
-    print(f"Total parameters: {total_params:,}")
-    
-    # Forward pass
-    x = torch.randn(2, 1, 256, 256)
-    t = torch.randint(0, 1000, (2,))
-    cond = torch.randn(2, 6)
-    
-    out = model(x, t, cond)
-    print(f"Input shape: {x.shape}")
-    print(f"Output shape: {out.shape}")
-    assert x.shape == out.shape
-    print("✓ 모델 테스트 통과!")
 
