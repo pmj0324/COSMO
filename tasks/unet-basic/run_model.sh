@@ -6,4 +6,5 @@ cd ~
 pwd
 cd cosmology/COSMO
 pwd
+nvidia-smi
 python3 train.py

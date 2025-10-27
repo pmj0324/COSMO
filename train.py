@@ -357,7 +357,7 @@ def main():
     
     # 하이퍼파라미터
     config = {
-        'batch_size': 4,
+        'batch_size': 2,
         'num_epochs': 200,
         'lr': 1e-4,
         'weight_decay': 1e-4,
